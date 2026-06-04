@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>황조은 — 부동산 마케팅 기획</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<script src="image-slot.js"></script>
+<style>
+  :root{
+    --paper:#f6f5f1;
+    --paper-2:#efede7;
+    --ink:#16140f;
+    --ink-2:#3b3833;
+    --muted:#8c887e;
+    --muted-2:#a8a399;
+    --line:#dad7cd;
+    --line-2:#e6e3da;
+    --accent:#3a5a40;
+    --accent-light:#9fbfa9;
+    --band:#eceae2;
+    --sans:"Pretendard", system-ui, -apple-system, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --serif:"Newsreader", Georgia, serif;
+    --gut:clamp(22px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    font-size:16px;
+  }
+  ::selection{background:var(--ink);color:var(--paper);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut);}
+
+  .label{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:400;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px var(--gut);
+    mix-blend-mode:normal;
+    transition:padding .35s ease, background .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.scrolled{
+    background:rgba(246,245,241,.86);
+    backdrop-filter:blur(10px);
+    padding:13px var(--gut);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .nm{font-family:var(--mono);font-size:13px;letter-spacing:.04em;font-weight:500;}
+  .topbar .nav{display:flex;gap:26px;}
+  .topbar .nav a{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);transition:color .25s;}
+  .topbar .nav a:hover{color:var(--ink);}
+  @media(max-width:720px){.topbar .nav{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:140px 0 56px;
+    position:relative;
+  }
+  .hero .index-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:20px;margin-bottom:46px;border-bottom:1px solid var(--line);
+  }
+  .hero .index-row .r{display:flex;gap:34px;}
+  .hero h1{
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:clamp(38px,6.4vw,98px);
+    line-height:1.1;
+    letter-spacing:-.035em;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .hero h1 em{font-style:normal;font-weight:600;color:var(--accent);}
+  .hero h1 .en{
+    display:block;
+    font-family:var(--mono);
+    font-weight:400;
+    font-size:clamp(13px,1.4vw,16px);
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:30px;
+  }
+  .hero .lead{
+    margin-top:38px;
+    display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end;
+  }
+  .hero .lead .desc{
+    font-family:var(--sans);
+    font-size:clamp(17px,1.7vw,21px);
+    line-height:1.55;
+    font-weight:400;
+    color:var(--ink-2);
+    max-width:30ch;
+  }
+  .hero .lead .desc b{font-weight:600;color:var(--ink);}
+  .hero .lead .scroll{
+    justify-self:end;text-align:right;
+  }
+  .hero .lead .scroll .label{display:block;margin-bottom:8px;}
+  .hero .lead .scroll .arrow{font-family:var(--serif);font-size:40px;line-height:1;color:var(--ink);}
+  @media(max-width:720px){
+    .hero .lead{grid-template-columns:1fr;gap:30px;}
+    .hero .lead .scroll{display:none;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .band{background:var(--band);}
+  .section-tag{
+    display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--paper);background:var(--ink);
+    padding:6px 12px;border-radius:999px;margin-bottom:22px;
+  }
+  .sec-head{
+    display:grid;grid-template-columns:180px 1fr;gap:30px;
+    align-items:baseline;
+    padding-bottom:26px;margin-bottom:54px;border-bottom:1px solid var(--line);
+  }
+  .sec-head h2{
+    font-family:var(--sans);font-weight:300;
+    font-size:clamp(26px,3.2vw,42px);line-height:1.12;letter-spacing:-.025em;
+  }
+  @media(max-width:640px){.sec-head{grid-template-columns:1fr;gap:10px;}}
+
+  /* ---------- PROFILE / INFO ---------- */
+  .info{display:grid;grid-template-columns:180px 1fr;gap:30px;}
+  .info .pic{position:relative;}
+  .info .pic image-slot{width:100%;height:230px;border-radius:2px;background:linear-gradient(150deg,#e7e4db,#d9d5c9);}
+  .info .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);
+  }
+  .info .row{
+    display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:baseline;
+    padding:20px 0;border-top:1px solid var(--line-2);
+  }
+  .info .grid > .row:nth-child(1),.info .grid > .row:nth-child(2){border-top:none;}
+  .info .row .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+  .info .row .v{font-size:17px;color:var(--ink);font-weight:500;}
+  .info .row .v small{display:block;font-weight:400;color:var(--ink-2);font-size:14.5px;margin-top:3px;}
+  .info .row .v .cert{display:block;font-weight:500;color:var(--ink);font-size:17px;}
+  .info .row .v .cert + .cert{margin-top:4px;}
+  .info .row .v.stack-v{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+  .info .row .v.stack-v a{font-weight:500;}
+  .info .row .v a{border-bottom:1px solid var(--line);transition:border-color .25s;}
+  .info .row .v a:hover{border-color:var(--ink);}
+  @media(max-width:760px){
+    .info{grid-template-columns:1fr;}
+    .info .pic image-slot{height:280px;max-width:300px;}
+    .info .grid{grid-template-columns:1fr;}
+    .info .grid > .row:nth-child(2){border-top:1px solid var(--line-2);}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj{
+    display:grid;grid-template-columns:180px 1fr;gap:30px;
+    padding:56px 0;border-top:1px solid var(--line);
+    position:relative;
+  }
+  .proj:first-of-type{border-top:none;padding-top:0;}
+  .proj .side .no{font-family:var(--serif);font-size:54px;font-weight:300;line-height:1;color:var(--ink);letter-spacing:-.02em;}
+  .proj .side .meta{margin-top:22px;display:flex;flex-direction:column;gap:14px;}
+  .proj .side .meta .b .label{display:block;margin-bottom:5px;}
+  .proj .side .meta .b .val{font-size:14px;color:var(--ink-2);}
+  .proj .main{}
+  .proj .main h3{
+    font-family:var(--sans);font-weight:500;
+    font-size:clamp(24px,3vw,36px);line-height:1.18;letter-spacing:-.025em;
+  }
+  .proj .main .p{margin-top:18px;color:var(--ink-2);font-size:16.5px;line-height:1.75;max-width:60ch;}
+  .proj .main .stack{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;}
+  .proj .main .stack span{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+    border:1px solid var(--line);padding:6px 12px;border-radius:999px;
+  }
+  .proj .main .figs{
+    margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:8px;
+  }
+  .proj .main .figs span{
+    display:inline-flex;align-items:baseline;gap:8px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);
+    padding:2px 20px;border-left:1px solid var(--line);
+  }
+  .proj .main .figs span:first-child{padding-left:0;border-left:none;}
+  .proj .main .figs b{font-family:var(--sans);font-weight:600;font-size:18px;color:var(--ink);letter-spacing:-.01em;}
+  .proj .main .preview{
+    margin-top:30px;position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper-2);
+  }
+  .proj .main .preview image-slot{width:100%;height:340px;background:linear-gradient(150deg,#e7e4db,#d9d5c9);}
+  .proj .main .preview.nolink image-slot{height:300px;}
+  .proj .main .preview .shot{display:block;width:100%;height:auto;transition:transform .65s cubic-bezier(.2,.7,.2,1);}
+  .proj .main .preview:hover .shot{transform:scale(1.025);}
+  .proj .main .preview .bar{
+    display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .proj .main .preview .bar .d{width:9px;height:9px;border-radius:50%;background:var(--line);}
+  .proj .main .preview .bar .u{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em;}
+  .proj .main .preview.vid .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:66px;height:66px;border-radius:50%;background:rgba(246,245,241,.94);color:var(--ink);
+    display:grid;place-items:center;font-size:20px;padding-left:4px;
+    box-shadow:0 10px 34px -10px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .proj .main .preview.vid:hover .play{transform:translate(-50%,-50%) scale(1.09);}
+  .proj .main .live{
+    margin-top:22px;display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--ink);
+    border-bottom:1px solid var(--ink);padding-bottom:4px;transition:gap .25s, color .25s;
+  }
+  .proj .main .live:hover{gap:16px;color:var(--accent);border-color:var(--accent);}
+  .proj .main .live .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(58,90,64,.5);animation:pulse 2.4s infinite;}
+  .proj .main .live.wip .dot{background:var(--muted);animation:none;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(58,90,64,.45);}70%{box-shadow:0 0 0 7px rgba(58,90,64,0);}100%{box-shadow:0 0 0 0 rgba(58,90,64,0);}}
+  @media(max-width:760px){
+    .proj{grid-template-columns:1fr;gap:18px;}
+    .proj .side{display:flex;align-items:baseline;gap:24px;}
+    .proj .side .no{font-size:42px;}
+    .proj .side .meta{margin-top:0;flex-direction:row;gap:24px;}
+    .proj .main .preview image-slot{height:230px;}
+    .proj .main .figs span{padding:2px 14px;}
+    .proj .main .figs span:first-child{padding-left:0;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:120px 0 0;}
+  .contact .big{
+    font-family:var(--sans);font-weight:300;
+    font-size:clamp(36px,7vw,92px);line-height:1.05;letter-spacing:-.03em;color:var(--ink);
+  }
+  .contact .big a{color:var(--ink);transition:color .3s;}
+  .contact .big a:hover{color:var(--accent);}
+  .contact .links{
+    margin-top:48px;display:flex;gap:14px;flex-wrap:wrap;
+    padding-top:26px;border-top:1px solid var(--line);
+  }
+  .contact .links a{
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;
+    border:1px solid var(--line);border-radius:999px;padding:11px 20px;
+    display:inline-flex;align-items:center;gap:9px;color:var(--ink-2);transition:all .25s;
+  }
+  .contact .links a:hover{border-color:var(--ink);color:var(--ink);}
+
+  footer{padding:70px 0 48px;}
+  .foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px;}
+  .foot .label{color:var(--muted-2);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <a href="#top" class="nm">황조은 / HWANG JOEUN</a>
+  <div class="nav">
+    <a href="#profile">Profile</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero wrap" id="top">
+  <div class="index-row label">
+    <span>Portfolio — 2026</span>
+    <span class="r"><span>부동산 마케팅 기획</span><span>Seoul, KR</span></span>
+  </div>
+  <h1><span class="en">Real Estate Marketing Planner</span>공공데이터로 시장을 읽고,<br/><em>마케팅</em>을 설계합니다.</h1>
+  <div class="lead">
+    <p class="desc">분양 · VOC · 콘텐츠 — 흩어진 데이터를 <b>의사결정 가능한 지표</b>로 바꾸는 부동산 마케팅 기획자.</p>
+    <div class="scroll">
+      <span class="label">Scroll</span>
+      <span class="arrow">↓</span>
+    </div>
+  </div>
+</header>
+
+<!-- PROFILE -->
+<section class="wrap" id="profile">
+  <div class="sec-head reveal">
+    <span class="section-tag">01 / Profile</span>
+    <h2>부동산 마케팅 기획자</h2>
+  </div>
+  <div class="info">
+    <div class="pic reveal">
+      <image-slot id="profile-photo" shape="rect" fit="cover" placeholder="프로필 사진"></image-slot>
+    </div>
+    <div class="grid reveal">
+      <div class="row"><div class="k">Name</div><div class="v">황조은<small>2001년생</small></div></div>
+      <div class="row"><div class="k">Role</div><div class="v">부동산 마케팅 기획<small>분양 · 데이터 · 콘텐츠</small></div></div>
+      <div class="row"><div class="k">License</div><div class="v"><span class="cert">공인중개사</span><span class="cert">투자자산운용사</span></div></div>
+      <div class="row"><div class="k">Education</div><div class="v">학사 졸업</div></div>
+      <div class="row"><div class="k">Contact</div><div class="v stack-v"><a href="tel:01087326693">010-8732-6693</a><a href="mailto:joan0123@naver.com">joan0123@naver.com</a></div></div>
+      <div class="row"><div class="k">Focus</div><div class="v">데이터 기반 마케팅<small>대시보드 · 자동화</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="band" id="work">
+  <div class="wrap">
+  <div class="sec-head reveal">
+    <span class="section-tag">02 / Selected Work</span>
+    <h2>주요 프로젝트</h2>
+  </div>
+
+  <!-- Project 01 -->
+  <article class="proj reveal">
+    <div class="side">
+      <div class="no">01</div>
+      <div class="meta">
+        <div class="b"><span class="label">Type</span><span class="val">데이터 대시보드</span></div>
+        <div class="b"><span class="label">Year</span><span class="val">2026</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <h3>공공데이터 기반<br/>청약 분석 대시보드</h3>
+      <p class="p">한국부동산원 청약홈의 공공데이터를 수집해, 분양 시장을 한눈에 보는 대시보드로 시각화했습니다. 지역별 공급세대·연령별 당첨자 비율·월별 추이·단지별 경쟁률까지, 분양 마케팅 의사결정에 필요한 지표를 한 화면에 정리했습니다.</p>
+      <div class="stack"><span>청약홈 공공데이터 API</span><span>데이터 시각화</span><span>대시보드</span><span>부동산 시장 분석</span></div>
+      <div class="preview">
+        <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">cheongyak-dashboard.vercel.app</span></div>
+        <img class="shot" src="images/cheongyak.png" alt="청약 대시보드 화면 — KPI 카드, 지역별 공급세대 막대그래프, 연령별 당첨자 도넛 차트" loading="lazy" />
+      </div>
+      <a class="live" href="https://cheongyak-dashboard-nine.vercel.app/" target="_blank" rel="noopener"><span class="dot"></span>라이브 보기 — cheongyak-dashboard ↗</a>
+    </div>
+  </article>
+
+  <!-- Project 02 -->
+  <article class="proj reveal">
+    <div class="side">
+      <div class="no">02</div>
+      <div class="meta">
+        <div class="b"><span class="label">Type</span><span class="val">VOC 분석</span></div>
+        <div class="b"><span class="label">Year</span><span class="val">2026</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <h3>GWS 연동<br/>VOC 수집·분석 대시보드</h3>
+      <p class="p">Google Workspace(Gmail)와 연동해 고객 문의·VOC 메일을 자동으로 수집·분류했습니다. 처리상태·담당부서·발신자 유형 필터와 SLA 지연 진단으로, 흩어진 메일을 한눈에 운영 가능한 지표로 바꿨습니다.</p>
+      <div class="stack"><span>Google Workspace 연동</span><span>VOC 수집·분류</span><span>SLA · 회신률</span><span>운영 대시보드</span></div>
+      <div class="preview">
+        <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">mail-dashboard.vercel.app/dashboard</span></div>
+        <img class="shot" src="images/voc.png" alt="VOC 메일 대시보드 화면 — 필터, 현재 상태 진단, 전체 메일·조치 필요·SLA 지연·회신률 KPI" loading="lazy" />
+      </div>
+      <a class="live" href="https://mail-dashboard-woad.vercel.app/dashboard" target="_blank" rel="noopener"><span class="dot"></span>라이브 보기 — mail-dashboard ↗</a>
+    </div>
+  </article>
+
+  <!-- Project 03 -->
+  <article class="proj reveal">
+    <div class="side">
+      <div class="no">03</div>
+      <div class="meta">
+        <div class="b"><span class="label">Type</span><span class="val">AI 자동화</span></div>
+        <div class="b"><span class="label">Year</span><span class="val">2026</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <h3>AI 정보 영상<br/>자동화 샘플</h3>
+      <p class="p">부동산·시장 정보를 짧은 영상 콘텐츠로 자동 제작하는 파이프라인을 실험했습니다. 스크립트 생성부터 자막·내레이션·편집까지 AI 도구를 엮어, 반복적인 콘텐츠 제작을 자동화하는 가능성을 검증한 샘플입니다.</p>
+      <div class="stack"><span>생성형 AI</span><span>영상 자동화</span><span>콘텐츠 파이프라인</span><span>샘플</span></div>
+      <div class="preview vid">
+        <img class="shot" src="images/ai.png" alt="AI 정보 영상 자동화 샘플 썸네일 — '2026 수도권 신축 입주량 공급 30%↓'" loading="lazy" />
+        <span class="play" aria-hidden="true">▶</span>
+      </div>
+      <a class="live wip" href="http://localhost:3030/#project/rebuld-shock" target="_blank" rel="noopener"><span class="dot"></span>샘플 보기 — rebuild-shock (로컬) ↗</a>
+    </div>
+  </article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+  <div class="sec-head reveal" style="border:none;margin-bottom:34px;padding-bottom:0;">
+    <span class="section-tag">03 / Contact</span>
+    <span></span>
+  </div>
+  <div class="big reveal">함께 일해요.<br/><a href="tel:01087326693">010 · 8732 · 6693</a></div>
+  <div class="links reveal">
+    <a href="tel:01087326693">☎ 010-8732-6693</a>
+    <a href="mailto:joan0123@naver.com">✉ joan0123@naver.com</a>
+    <a href="https://cheongyak-dashboard-nine.vercel.app/" target="_blank" rel="noopener">↗ 청약 대시보드</a>
+    <a href="https://mail-dashboard-woad.vercel.app/dashboard" target="_blank" rel="noopener">↗ VOC 대시보드</a>
+    <a href="http://localhost:3030/#project/rebuld-shock" target="_blank" rel="noopener">↗ AI 영상 자동화</a>
+  </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <span class="label">황조은 · 부동산 마케팅 기획</span>
+    <span class="label">© 2026 — Portfolio</span>
+  </div>
+</footer>
+
+<script>
+  const tb = document.getElementById('topbar');
+  const onScroll = () => tb.classList.toggle('scrolled', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
